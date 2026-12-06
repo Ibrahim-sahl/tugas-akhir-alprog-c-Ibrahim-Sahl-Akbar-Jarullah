@@ -20,10 +20,153 @@ Program yang mengelola daftar mahasiswa dan transaksi kas (`masuk` dan `keluar`)
 
 program ini belum bisa melakukan pencarian transaksi secara spesifik berdasarkan nama, tanggal, bulan, maupun jenis transaksi tertentu, serta tidak dapat mengembalikan urutan data ke kondisi semula setelah diurutkan dari nominal terbesar.
 
-## Fitur Utama
+## Daftar Fitur dan Pemetaan Konsep
 
-* **Manajemen Mahasiswa:** Menambah anggota baru dan menampilkan daftar mahasiswa bernomor urut.
-* **Pencatatan Kas Masuk & Keluar:** Menyimpan nama, keterangan, nominal (`Rp`), jenis transaksi, dan tanggal.
-* **Rekap Saldo & Riwayat:** Menampilkan seluruh data transaksi serta menghitung total masuk, total keluar, dan saldo akhir.
-* **Pengurutan Nominal:** Mengurutkan data kas dari jumlah terbesar ke terkecil menggunakan *bubble sort*.
-* **Cek Belum Bayar:** Menyaring mahasiswa yang belum memiliki catatan kas `masuk` sesuai kata kunci keterangan.
+* **Lokasi Berkas Utama:** `src/main.c` (berada di dalam subfolder `src` pada folder utama `Tugas Akhir Algoritma Pemrograman Dasar 2026`).
+* **Fungsi (`src/main.c`):** Seluruh fungsi didefinisikan di luar fungsi `main()` dan dipanggil di dalam `main()`, yaitu:
+  * `void tambahMahasiswa()`
+  * `void tampilkanMahasiswa()`
+  * `void tambahKas(const char *jenis)`
+  * `void tampilkanSemua()`
+  * `void lihatSaldo()`
+  * `void sortingKas()`
+  * `void cekBelumBayar()`
+* **Array of Struct** (`src/main.c` - di dalam `struct Kas` & lingkup global): `struct Kas daftarKas[MAX]` digunakan untuk menyimpan kumpulan data transaksi kas, yang terdiri dari 5 atribut (*field*): `nama` (`char[50]`), `keterangan` (`char[100]`), `jenis` (`char[10]`), dan `tanggal` (`char[20]`) bertipe *array* karakter, serta `jumlah` bertipe `int`. Selain itu, terdapat *array* `char daftarMahasiswa[MAX][50]` untuk menyimpan daftar nama mahasiswa.
+* **Sorting** (`src/main.c` - di dalam `sortingKas()`): Mengurutkan data *array* `daftarKas` berdasarkan `jumlah` dari nilai terbesar ke terkecil (*descending*) menggunakan perulangan bersarang (*Bubble Sort*) di dalam fungsi `sortingKas()`.
+* **Searching** (`src/main.c` - di dalam `cekBelumBayar()`): Mencari dan menampilkan daftar mahasiswa yang belum memiliki catatan kas `"masuk"` sesuai kata kunci `keterangan` menggunakan perulangan bersarang atas `daftarMahasiswa` dan `daftarKas` dengan bantuan fungsi `strcmp()` dan `strstr()`.
+
+  ## Compiler/Lingkungan Pengujian
+  * Sistem Operasi: Windows 11 (64-bit)
+  * Compiler: GCC (MinGW-w64 / TDM-GCC)
+  * Code Editor / IDE: CodeBlocks
+
+  ## Perintah Kompilasi
+    Buka terminal pada folder utama proyek, lalu jalankan perintah berikut:
+    
+ ```bash
+ cd src
+ gcc main.c -o main.exe
+ ```
+  ## Cara Menjalankan
+  Setelah proses kompilasi berhasil, jalankan program melalui terminal dengan perintah:
+  
+```
+  ./main.exe
+```
+
+## Contoh Penggunaan
+
+```text
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ UANG KAS MKB-1B
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1. Tambah Mahasiswa
+2. Lihat Daftar Mahasiswa
+3. Kas Masuk
+4. Kas Keluar
+5. Lihat Semua & Saldo
+6. Urutkan Jumlah Terbesar
+7. Cek Belum Bayar
+0. Selesai / Keluar
+Pilih: 1
+
+#### TAMBAH MAHASISWA ####
+Nama baru: Farhan
+Berhasil ditambah!
+
+Pilih: 2
+
+--- DAFTAR Mahasiswa (6 Anggota) ---
+[1] Agus
+[2] Budi
+[3] Caca
+[4] Doni
+[5] Asep
+[6] Farhan
+
+Pilih: 3
+
+=== KAS masuk ===
+
+--- DAFTAR Mahasiswa (6 Anggota) ---
+[1] Agus
+[2] Budi
+[3] Caca
+[4] Doni
+[5] Asep
+[6] Farhan
+Nama: Agus
+Keterangan: Kas Minggu 1
+Jumlah (Rp): 10000
+Tanggal: 06-12-2026
+Berhasil disimpan!
+
+Pilih: 3
+
+=== KAS masuk ===
+
+--- DAFTAR Mahasiswa (6 Anggota) ---
+[1] Agus
+[2] Budi
+[3] Caca
+[4] Doni
+[5] Asep
+[6] Farhan
+Nama: Budi
+Keterangan: Kas Minggu 1
+Jumlah (Rp): 20000
+Tanggal: 06-12-2026
+Berhasil disimpan!
+
+Pilih: 4
+
+=== KAS keluar ===
+
+--- DAFTAR Mahasiswa (6 Anggota) ---
+[1] Agus
+[2] Budi
+[3] Caca
+[4] Doni
+[5] Asep
+[6] Farhan
+Nama: Caca
+Keterangan: Beli spidol kelas
+Jumlah (Rp): 15000
+Tanggal: 06-12-2026
+Berhasil disimpan!
+
+Pilih: 5
+
+--- DAFTAR KAS (3 data) ---
+[1] 06-12-2026 | Agus | masuk | Rp 10000 | Kas Minggu 1
+[2] 06-12-2026 | Budi | masuk | Rp 20000 | Kas Minggu 1
+[3] 06-12-2026 | Caca | keluar | Rp 15000 | Beli spidol kelas
+
+Total Masuk : Rp 30000
+Total Keluar: Rp 15000
+Saldo       : Rp 15000
+
+Pilih: 6
+
+=== Jumlah Terbesar -> Terkecil ===
+Berhasil diurutkan!
+
+--- DAFTAR KAS (3 data) ---
+[1] 06-12-2026 | Budi | masuk | Rp 20000 | Kas Minggu 1
+[2] 06-12-2026 | Caca | keluar | Rp 15000 | Beli spidol kelas
+[3] 06-12-2026 | Agus | masuk | Rp 10000 | Kas Minggu 1
+
+Pilih: 7
+
+=== CEK BELUM BAYAR ===
+Keterangan: Kas Minggu 1
+Yang BELUM Bayar 'Kas Minggu 1':
+ - Caca
+ - Doni
+ - Asep
+ - Farhan
+
+Pilih: 0
+Program selesai. Terima kasih!
+```
+## Dokumen Proyek
