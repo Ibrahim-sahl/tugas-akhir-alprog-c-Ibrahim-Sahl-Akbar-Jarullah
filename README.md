@@ -172,11 +172,11 @@ Program selesai. Terima kasih!
 ## Dokumen Proyek
 
 * [Usulan Masalah](docs/usulan-masalah.md)
-* [Rancangan Program](docs/rancangan-program.md)
-* [Laporan Tugas Akhir](docs/laporan-tugas-akhir.md)
-* [Hasil Pengujian](docs/hasil-pengujian.md)
+* [Rancangan Program](docs/rancangan.md)
+* [Laporan Tugas Akhir](docs/laporan.md)
+* [Hasil Pengujian](docs/pengujian.md)
 * [Catatan Proses](docs/catatan-proses.md)
-* [Pernyataan Penggunaan AI](docs/pernyataan-penggunaan-ai.md)
+* [Pernyataan Penggunaan AI](docs/penggunaan=ai.md)
 
 ## Link Video Presentasi
 
