@@ -180,7 +180,7 @@ Program selesai. Terima kasih!
 
 ## Link Video Presentasi
 
-* [Tonton Video Presentasi di Instagram](https://www.instagram.com/)
+* [Tonton Video Presentasi](https://www.instagram.com/)
 
 ## Keterbatasan Program
 
