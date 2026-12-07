@@ -177,3 +177,18 @@ Program selesai. Terima kasih!
 * [Hasil Pengujian](docs/hasil-pengujian.md)
 * [Catatan Proses](docs/catatan-proses.md)
 * [Pernyataan Penggunaan AI](docs/pernyataan-penggunaan-ai.md)
+
+## Link Video Presentasi
+
+* [Tonton Video Presentasi di Instagram](https://www.instagram.com/)
+
+## Keterbatasan Program
+
+* Program belum mendukung penyimpanan data secara permanen ke file eksternal (seperti `.txt` atau `.csv`), sehingga data transaksi dan mahasiswa yang disimpan di memori (`array of struct`) akan hilang setelah program ditutup.
+* Kapasitas penyimpanan data dibatasi maksimal 100 entri pada array sehingga belum sesuai untuk pengelolaan data berskala sangat besar tanpa mengubah batas array atau menggunakan alokasi dinamis.
+* Pencocokan nama dan status transaksi masih bergantung pada ketepatan penulisan input di terminal serta belum mendukung multi-pengguna atau sinkronisasi otomatis antarperangkat.
+
+## Sumber Pustaka / Kode yang Digunakan
+
+* `<stdio.h>` (Pustaka standar bahasa C untuk operasi input dan output melalui terminal seperti `printf` dan `scanf`).
+* `<string.h>` (Pustaka standar bahasa C untuk manipulasi dan perbandingan data *string* seperti nama mahasiswa dan jenis transaksi).
